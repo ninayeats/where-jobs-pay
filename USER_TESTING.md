@@ -1,33 +1,27 @@
 # User Testing
 
-Three people tested the three dashboards (My Job Search, Occupation Explorer and Metro Profile) on **[ADD: date or date range]**. Sessions were run **[ADD: in person or over screen share]** on the local preview (`malloyyo dashboard dev`).
+Three people tested the three dashboards (My Job Search, Occupation Explorer and Metro Profile) on December 10th-11th. Sessions were run in person on the local preview (`malloyyo dashboard dev`).
 
-## Tester 1
-
-[ADD: one-line description, e.g. "classmate, job hunting in finance"]
+## Tester 1: roommate, interested in finding a job soon physical therapy or occupational therapy
 
 | Task | What happened | What confused them |
 |---|---|---|
-| [ADD] | [ADD] | Wanted the headline tiles at the top of each page to describe more clearly what each page covers. |
-| [ADD] | [ADD] | Wanted tile titles and descriptions in plain-language questions and sentences instead of jargon. |
+| Exploring My Job Search for the first time | Looked at the top tiles and asked what the page was about | Wanted the headline tiles at the top of each page to describe more clearly what each page covers |
+| Reading the Occupation Explorer tiles | Paused at "location quotient" and asked what it meant | Wanted tile titles and descriptions in plain-language questions and sentences instead of jargon |
 
-## Tester 2
-
-[ADD: one-line description]
+## Tester 2: roommate graduating with a Master's in Sports Administration, looking for a teaching/coaching position
 
 | Task | What happened | What confused them |
 |---|---|---|
-| [ADD] | [ADD] | Wanted numbers formatted for easier reading: salaries as whole dollars, location quotient to 1 decimal, and thousands separators. |
-| [ADD] | [ADD] | Wanted tables limited to the 4–5 most useful columns. |
-| [ADD] | [ADD] | Wanted tiles ordered: headline numbers, main chart, detail tables, then map/concentration. |
+| Clicking through all three pages | Was taking a long time to understand what each table was referring to, thought it was somewhat overcrowded | Wanted numbers formatted for easier reading: salaries as whole dollars, location quotient to 1 decimal, and thousands separators |
+| Looking through Best-Paying Metros table | Thought there were too many columns | Wanted tables limited to the 4–5 most useful columns |
+| Looking through the Occupation Explorer tiles | Thought that the information was a bit out of order | Wanted tiles ordered: headline numbers, main chart, detail tables, then map/concentration |
 
-## Tester 3
-
-[ADD: one-line description]
+## Tester 3: friend graduating with a degree in applied mathematics, pursuing MSBA next year
 
 | Task | What happened | What confused them |
 |---|---|---|
-| [ADD] | [ADD] | Wanted a clearer description for each page, with a one-line source and caveat note on every page. |
+| Scrolling through all three pages | Didn't really understand what each page was for initially | Wanted a clearer description for each page, with a one-line source and caveat note on every page |
 
 ## Changes made
 
