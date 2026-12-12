@@ -95,7 +95,7 @@ query: occupation_explorer is picked -> {
   }
 
   # label="What is the pay range in the best-paying metros?"
-  #" Entry-level (10th percentile), median and senior (90th percentile) pay in the 50 best-paying metros, counting only metro rows with at least 50 people employed. Click a metro to see its profile.
+  #" Entry-level (10th percentile), median and senior (90th percentile) pay in the 50 best-paying metros, counting only metro rows with at least 50 people employed. Physicians and surgeons are the highest-paid jobs in the data; these are real BLS figures. Click a metro to see its profile.
   nest: salary_range_by_metro is {
     where: median_pay is not null, employment is not null and employment >= 50
     # drill { to=[metro_profile] given=METRO_PICK }
