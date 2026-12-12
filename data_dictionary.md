@@ -6,6 +6,8 @@ Cleaned with `scripts/clean_oews.py`, converted with `scripts/build_parquet.sql`
 
 **File:** `data/oews_metro_2025.parquet`: 150,023 rows, 393 metro areas, 824 detailed occupations.
 
+**Small samples:** Some metro and occupation rows rest on very few workers, so their wages can be extreme (e.g. orthopedic surgeons in Springfield, MO: median $869,540, equal to the 90th percentile). These are real BLS values, not cleaning errors. The dashboards rank or list individual metro rows by pay only where TOT_EMP is not blank and at least 50.
+
 | Column | Stands for | Meaning |
 | --- | --- | --- |
 | AREA | Area code | Metro area ID (CBSA code). A label, not a number |

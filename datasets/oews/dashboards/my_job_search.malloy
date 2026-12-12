@@ -8,7 +8,7 @@ source: mine is jobs extend {
 }
 
 #" How much my five target jobs pay, and where the most people do them. Use State to narrow it down.
-#" Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts.
+#" Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts. Metro pay rankings leave out rows with fewer than 50 people employed.
 # artifact { title="My Job Search" } dashboard
 query: my_job_search is mine -> {
 
@@ -47,9 +47,9 @@ query: my_job_search is mine -> {
   }
 
   # label="Where do my jobs pay the most?"
-  #" The 20 best-paying metro and job pairs, by median salary. Click a metro to see its profile.
+  #" The 20 best-paying metro and job pairs, by median salary, counting only pairs with at least 50 people employed. Click a metro to see its profile.
   nest: best_paying_metros is {
-    where: median_pay is not null
+    where: median_pay is not null, employment is not null and employment >= 50
     # drill { to=[metro_profile] given=METRO_PICK }
     group_by: metro
     group_by: my_job, median_pay, pay_p90, employment

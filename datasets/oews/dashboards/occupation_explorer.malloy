@@ -65,7 +65,7 @@ source: picked is jobs extend {
 }
 
 #" Compare pay, size and location for any occupation. Pick an occupation, job family or state to focus the page.
-#" Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts.
+#" Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts. Metro pay rankings leave out rows with fewer than 50 people employed.
 # artifact { title="Occupation Explorer" } dashboard
 query: occupation_explorer is picked -> {
 
@@ -95,9 +95,9 @@ query: occupation_explorer is picked -> {
   }
 
   # label="What is the pay range in the best-paying metros?"
-  #" Entry-level (10th percentile), median and senior (90th percentile) pay in the 50 best-paying metros. Click a metro to see its profile.
+  #" Entry-level (10th percentile), median and senior (90th percentile) pay in the 50 best-paying metros, counting only metro rows with at least 50 people employed. Click a metro to see its profile.
   nest: salary_range_by_metro is {
-    where: median_pay is not null
+    where: median_pay is not null, employment is not null and employment >= 50
     # drill { to=[metro_profile] given=METRO_PICK }
     group_by: metro
     group_by: occupation, pay_p10, median_pay, pay_p90
@@ -107,13 +107,13 @@ query: occupation_explorer is picked -> {
 
   // ---------- Map and concentration ----------
   # label="Which states pay the most?"
-  #" Typical salary by state, combining every metro in the state.
+  #" Typical salary by state (US dollars), combining every metro in the state.
   # shape_map
   nest: pay_by_state is {
     group_by: state_name
-    // shape_map titles its legend with the field NAME and ignores # label, so name it readably here.
-    # currency { decimals=0 }
-    aggregate: `Weighted Median Salary` is weighted_median_salary
+    // shape_map titles its legend with the field NAME and ignores # label and currency tags,
+    // so give it a short readable name; the tile description says the units.
+    aggregate: `Median Pay` is weighted_median_salary
   }
 
   # label="Where is this job most common?"
