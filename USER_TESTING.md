@@ -39,3 +39,52 @@ Three people tested the three dashboards (My Job Search, Occupation Explorer and
 | 2 | Tables had too many columns. | Limited every table to at most 5 columns, keeping the most useful ones. | All three |
 | 2 | Tiles were in no clear order. | Reordered tiles: headline numbers, main chart, detail tables, then map/concentration. Occupation Explorer has no main chart, so its tables follow the headline numbers. | All three |
 | 3 | Page descriptions were unclear and had no source or caveat note. | Rewrote each page's description and added this note to the end of it: "Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts." | All three |
+
+## Before and after
+
+Screenshots of the local preview before and after the changes, grouped by the change they show. Some screenshots show more than one change, so they appear in more than one place.
+
+### Headline numbers at the top of each page (Tester 1)
+
+| Before | After |
+|---|---|
+| ![My Job Search before: no headline numbers](screenshots/before-my-job-search.png) | ![My Job Search after: three headline numbers at the top](screenshots/after-my-job-search-1.png) |
+| ![Occupation Explorer before: no headline numbers](screenshots/before-occupation-explorer.png) | ![Occupation Explorer after: three headline numbers at the top](screenshots/after-occupation-explorer-1.png) |
+| ![Metro Profile before: no headline numbers](screenshots/before-metro-profile-1.png) | ![Metro Profile after: three headline numbers at the top](screenshots/after-metro-profile-1.png) |
+
+### Plain-language tile titles (Tester 1)
+
+| Before | After |
+|---|---|
+| ![Metro Profile before: titles "Largest Occupations" and "My Jobs Here"](screenshots/before-metro-profile-2.png) | ![Metro Profile after: titles "Which jobs employ the most people here?" and "How do my five jobs do here?"](screenshots/after-metro-profile-2.png) |
+| ![Occupation Explorer before: titles "Most Concentrated" and "Pay by State"](screenshots/before-occupation-explorer.png) | ![Occupation Explorer after: titles "Which states pay the most?" and "Where is this job most common?"](screenshots/after-occupation-explorer-3.png) |
+
+### Easier-to-read numbers (Tester 2)
+
+| Before | After |
+|---|---|
+| ![Occupation Explorer before: salaries with cents](screenshots/before-occupation-explorer.png) | ![Occupation Explorer after: salaries as whole dollars](screenshots/after-occupation-explorer-2.png) |
+| ![Metro Profile before: salaries with cents](screenshots/before-metro-profile-2.png) | ![Metro Profile after: salaries as whole dollars](screenshots/after-metro-profile-2.png) |
+| ![Occupation Explorer before: location quotient axis without decimals](screenshots/before-occupation-explorer.png) | ![Occupation Explorer after: location quotient axis to 1 decimal](screenshots/after-occupation-explorer-3.png) |
+
+### Fewer table columns (Tester 2)
+
+| Before | After |
+|---|---|
+| ![My Job Search before: Best-Paying Metros table with 6 columns](screenshots/before-my-job-search.png) | ![My Job Search after: "Where do my jobs pay the most?" table with 5 columns](screenshots/after-my-job-search-2.png) |
+| ![Occupation Explorer before: Salary Range by Metro table with 8 columns](screenshots/before-occupation-explorer.png) | ![Occupation Explorer after: pay range table with 5 columns](screenshots/after-occupation-explorer-2.png) |
+
+### Tile order (Tester 2)
+
+| Before | After |
+|---|---|
+| ![My Job Search before: tile order](screenshots/before-my-job-search.png) | ![My Job Search after: headline numbers and main chart first](screenshots/after-my-job-search-1.png) ![My Job Search after: detail table, then where the jobs are](screenshots/after-my-job-search-2.png) |
+| ![Occupation Explorer before: concentration chart before the map](screenshots/before-occupation-explorer.png) | ![Occupation Explorer after: map, then concentration chart, at the end](screenshots/after-occupation-explorer-3.png) |
+
+### Page descriptions with source and caveat note (Tester 3)
+
+| Before | After |
+|---|---|
+| ![My Job Search before: short description](screenshots/before-my-job-search.png) | ![My Job Search after: clearer description with source and caveat note](screenshots/after-my-job-search-1.png) |
+| ![Occupation Explorer before: short description](screenshots/before-occupation-explorer.png) | ![Occupation Explorer after: clearer description with source and caveat note](screenshots/after-occupation-explorer-1.png) |
+| ![Metro Profile before: short description](screenshots/before-metro-profile-1.png) | ![Metro Profile after: clearer description with source and caveat note](screenshots/after-metro-profile-1.png) |
