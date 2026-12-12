@@ -8,7 +8,7 @@ source: mine is jobs extend {
 }
 
 #" My Job Search: pay and openings for the five jobs I'm applying for (BLS, May 2025).
-# dashboard
+# artifact dashboard
 query: my_job_search is mine -> {
 
   #" Employment-weighted median salary for each of my five jobs.
