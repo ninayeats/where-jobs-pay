@@ -1,0 +1,68 @@
+##! experimental.access_modifiers
+##! experimental.givens
+import "../oews.malloy"
+import "../givens.malloy"
+
+source: in_metro is jobs extend {
+  where: metro ~ $METRO_PICK
+}
+
+#" What people do and earn in one metro area. Pick a metro to begin; until you do, the page shows all metros combined.
+#" Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts.
+# artifact { title="Metro Profile" } dashboard
+query: metro_profile is in_metro -> {
+
+  // ---------- Headline numbers ----------
+  # label="This metro at a glance"
+  #" The overall numbers for the metro you picked (all metros if none is picked).
+  # big_value
+  nest: at_a_glance is {
+    # label="People employed in this metro" description="Everyone in a single-occupation job here." number="#,##0"
+    aggregate: people_employed is total_employment
+    # label="Typical salary in this metro" description="Employment-weighted median salary across all jobs here." currency { decimals=0 }
+    aggregate: typical_salary is weighted_median_salary
+    # label="Occupations reported here" description="Number of distinct occupations with data in this metro." number="#,##0"
+    aggregate: occupations_here is occupation_count
+  }
+
+  // ---------- Main chart ----------
+  # label="What kinds of work do people do here?"
+  #" People employed in each job family, largest first.
+  # bar_chart { x=job_group y=total_employment }
+  nest: jobs_by_family is {
+    group_by: job_group
+    aggregate: total_employment
+    order_by: total_employment desc
+  }
+
+  // ---------- Detail tables ----------
+  # label="Which jobs pay the most here?"
+  #" The 20 best-paying occupations with at least 100 people employed. Click one to explore it across all metros.
+  nest: best_paying is {
+    # drill { to=[occupation_explorer] given=OCC_PICK }
+    group_by: occupation
+    aggregate: weighted_median_salary, total_employment
+    having: total_employment >= 100
+    order_by: weighted_median_salary desc
+    limit: 20
+  }
+
+  # label="Which jobs employ the most people here?"
+  #" The 20 occupations with the most people employed. Click one to explore it across all metros.
+  nest: largest is {
+    # drill { to=[occupation_explorer] given=OCC_PICK }
+    group_by: occupation
+    aggregate: total_employment, weighted_median_salary
+    order_by: total_employment desc
+    limit: 20
+  }
+
+  # label="How do my five jobs do here?"
+  #" Typical salary and people employed for each of my five jobs in this metro.
+  nest: my_jobs_here is {
+    where: is_my_job
+    group_by: my_job
+    aggregate: weighted_median_salary, total_employment
+    order_by: weighted_median_salary desc
+  }
+}

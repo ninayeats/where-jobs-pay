@@ -10,79 +10,109 @@ source: oews_all is oews_table include {
 } extend {
 
   // ---------- Where ----------
+  # label="Metro Area"
   #" Metro area name, e.g. "Seattle-Tacoma-Bellevue, WA".
   public dimension: metro is AREA_TITLE
+  # label="Metro Code"
   #" Metro area code (CBSA). A label, not a number.
   public dimension: metro_code is AREA
+  # label="State"
   #" Two-letter primary state of the metro.
   public dimension: state is PRIM_STATE
 
   // ---------- What ----------
+  # label="Occupation"
   #" Official BLS occupation title, e.g. "Data Scientists".
   public dimension: occupation is OCC_TITLE
+  # label="Occupation Code"
   #" BLS occupation code, e.g. "15-2051".
   public dimension: occ_code is OCC_CODE
+  # label="Job Family"
   #" Job family (BLS major group), e.g. "Business and Financial Operations".
   public dimension: job_group is MAJOR_GROUP
+  # label="Occupation Level"
   #" Row level: 'total' (all jobs), 'major' (job family) or 'detailed' (one job).
   public dimension: occ_level is O_GROUP
+  # label="My Job"
   #" Short label for the five jobs in my job search; blank for every other job.
   public dimension: my_job is MY_JOB
+  # label="Is My Job"
   #" True for the five jobs in my job search.
   public dimension: is_my_job is MY_JOB is not null
 
   // ---------- Pay for one job in one metro ----------
+  # label="Median Pay"
   #" Median annual wage: half earn more, half less.
-  # currency
+  # currency { decimals=0 }
   public dimension: median_pay is A_MEDIAN
+  # label="10th Percentile Pay"
   #" Annual wage at the 10th percentile (entry-level end).
-  # currency
+  # currency { decimals=0 }
   public dimension: pay_p10 is A_PCT10
+  # label="25th Percentile Pay"
   #" Annual wage at the 25th percentile.
-  # currency
+  # currency { decimals=0 }
   public dimension: pay_p25 is A_PCT25
+  # label="75th Percentile Pay"
   #" Annual wage at the 75th percentile.
-  # currency
+  # currency { decimals=0 }
   public dimension: pay_p75 is A_PCT75
+  # label="90th Percentile Pay"
   #" Annual wage at the 90th percentile (senior end).
-  # currency
+  # currency { decimals=0 }
   public dimension: pay_p90 is A_PCT90
+  # label="Mean Pay"
   #" Mean annual wage. Pulled up by high earners, so usually above the median.
-  # currency
+  # currency { decimals=0 }
   public dimension: mean_pay is A_MEAN
+  # label="Median Hourly Pay"
   #" Median hourly wage. The only pay figure for hourly-only jobs such as actors.
   # currency
   public dimension: median_hourly is H_MEDIAN
+  # label="Wage Top-Coded"
   #" True when BLS top-coded one or more wages; those wages are blank.
   public dimension: wage_topcoded is WAGE_TOPCODED
+  # label="Annual Only"
   #" True when BLS publishes only annual wages (e.g. teachers).
   public dimension: annual_only is ANNUAL_ONLY
+  # label="Hourly Only"
   #" True when BLS publishes only hourly wages (e.g. actors).
   public dimension: hourly_only is HOURLY_ONLY
 
   // ---------- Jobs in one metro ----------
+  # label="Employment"
   #" Number of people employed in this job in this metro.
+  # number="#,##0"
   public dimension: employment is TOT_EMP
+  # label="Jobs per 1,000"
   #" Jobs in this occupation per 1,000 jobs in the metro.
   public dimension: jobs_per_1000 is JOBS_1000
+  # label="Location Quotient"
   #" Concentration vs. the U.S.: 1.0 = national average, 2.0 = twice as common.
+  # number="0.0"
   public dimension: location_quotient is LOC_QUOTIENT
+  # label="Wage Error %"
   #" Relative standard error of the mean wage (%). Above 10 means treat with caution.
   public dimension: wage_error_pct is MEAN_PRSE
 
   // ---------- Measures ----------
+  # label="Metro Count"
   #" Number of metros in the selection.
   public measure: metro_count is count(metro_code)
+  # label="Occupation Count"
   #" Number of distinct occupations in the selection.
   public measure: occupation_count is count(occ_code)
+  # label="Total Employment"
   #" Total people employed, summed across rows. Only meaningful within one occ_level.
   # number="#,##0"
   public measure: total_employment is employment.sum()
+  # label="Weighted Median Salary"
   #" Employment-weighted median wage: each row's median weighted by its employment. Metro areas only, not a true national median.
-  # currency
-  public measure: weighted_median_salary is sum(median_pay * employment) { where: median_pay is not null } / employment.sum() { where: median_pay is not null }
+  # currency { decimals=0 }
+  public measure: weighted_median_salary is sum(median_pay * employment) { where: median_pay is not null } / nullif(employment.sum() { where: median_pay is not null }, 0)
+  # label="Top Metro Pay"
   #" Highest median wage in the selection. Understates top-coded jobs.
-  # currency
+  # currency { decimals=0 }
   public measure: top_metro_pay is max(median_pay)
 }
 

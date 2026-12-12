@@ -1,0 +1,129 @@
+##! experimental.access_modifiers
+##! experimental.givens
+import "../oews.malloy"
+import "../givens.malloy"
+
+source: picked is jobs extend {
+  where: occupation ~ $OCC_PICK, job_group ~ $GROUP_PICK, state ~ $STATE_PICK
+
+  # label="State"
+  #" Full state name, for the state map (shape_map wants names, not codes).
+  dimension: state_name is
+    pick 'Alabama' when state = 'AL'
+    pick 'Alaska' when state = 'AK'
+    pick 'Arizona' when state = 'AZ'
+    pick 'Arkansas' when state = 'AR'
+    pick 'California' when state = 'CA'
+    pick 'Colorado' when state = 'CO'
+    pick 'Connecticut' when state = 'CT'
+    pick 'Delaware' when state = 'DE'
+    pick 'District of Columbia' when state = 'DC'
+    pick 'Florida' when state = 'FL'
+    pick 'Georgia' when state = 'GA'
+    pick 'Hawaii' when state = 'HI'
+    pick 'Idaho' when state = 'ID'
+    pick 'Illinois' when state = 'IL'
+    pick 'Indiana' when state = 'IN'
+    pick 'Iowa' when state = 'IA'
+    pick 'Kansas' when state = 'KS'
+    pick 'Kentucky' when state = 'KY'
+    pick 'Louisiana' when state = 'LA'
+    pick 'Maine' when state = 'ME'
+    pick 'Maryland' when state = 'MD'
+    pick 'Massachusetts' when state = 'MA'
+    pick 'Michigan' when state = 'MI'
+    pick 'Minnesota' when state = 'MN'
+    pick 'Mississippi' when state = 'MS'
+    pick 'Missouri' when state = 'MO'
+    pick 'Montana' when state = 'MT'
+    pick 'Nebraska' when state = 'NE'
+    pick 'Nevada' when state = 'NV'
+    pick 'New Hampshire' when state = 'NH'
+    pick 'New Jersey' when state = 'NJ'
+    pick 'New Mexico' when state = 'NM'
+    pick 'New York' when state = 'NY'
+    pick 'North Carolina' when state = 'NC'
+    pick 'North Dakota' when state = 'ND'
+    pick 'Ohio' when state = 'OH'
+    pick 'Oklahoma' when state = 'OK'
+    pick 'Oregon' when state = 'OR'
+    pick 'Pennsylvania' when state = 'PA'
+    pick 'Puerto Rico' when state = 'PR'
+    pick 'Rhode Island' when state = 'RI'
+    pick 'South Carolina' when state = 'SC'
+    pick 'South Dakota' when state = 'SD'
+    pick 'Tennessee' when state = 'TN'
+    pick 'Texas' when state = 'TX'
+    pick 'Utah' when state = 'UT'
+    pick 'Vermont' when state = 'VT'
+    pick 'Virginia' when state = 'VA'
+    pick 'Washington' when state = 'WA'
+    pick 'West Virginia' when state = 'WV'
+    pick 'Wisconsin' when state = 'WI'
+    pick 'Wyoming' when state = 'WY'
+    else state
+}
+
+#" Compare pay, size and location for any occupation. Pick an occupation, job family or state to focus the page.
+#" Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts.
+# artifact { title="Occupation Explorer" } dashboard
+query: occupation_explorer is picked -> {
+
+  // ---------- Headline numbers ----------
+  # label="Your selection at a glance"
+  #" The overall numbers for the jobs, job family and states you picked (all jobs if nothing is picked).
+  # big_value
+  nest: at_a_glance is {
+    # label="Typical salary for this selection" description="Employment-weighted median salary across the selected jobs and metros." currency { decimals=0 }
+    aggregate: typical_salary is weighted_median_salary
+    # label="People employed in this selection" description="Total people employed in the selected jobs." number="#,##0"
+    aggregate: people_employed is total_employment
+    # label="Metros with this selection" description="Metro areas where the selected jobs are reported." number="#,##0"
+    aggregate: metros_with_jobs is metro_count
+  }
+
+  // ---------- Detail tables ----------
+  # label="Which jobs pay the most?"
+  #" The 25 best-paying occupations with at least 1,000 people employed. Click one to focus this page on it.
+  nest: top_occupations is {
+    # drill { to=[self] given=OCC_PICK }
+    group_by: occupation
+    aggregate: weighted_median_salary, total_employment, metro_count
+    having: total_employment >= 1000
+    order_by: weighted_median_salary desc
+    limit: 25
+  }
+
+  # label="What is the pay range in the best-paying metros?"
+  #" Entry-level (10th percentile), median and senior (90th percentile) pay in the 50 best-paying metros. Click a metro to see its profile.
+  nest: salary_range_by_metro is {
+    where: median_pay is not null
+    # drill { to=[metro_profile] given=METRO_PICK }
+    group_by: metro
+    group_by: occupation, pay_p10, median_pay, pay_p90
+    order_by: median_pay desc
+    limit: 50
+  }
+
+  // ---------- Map and concentration ----------
+  # label="Which states pay the most?"
+  #" Typical salary by state, combining every metro in the state.
+  # shape_map
+  nest: pay_by_state is {
+    group_by: state_name
+    // shape_map titles its legend with the field NAME and ignores # label, so name it readably here.
+    # currency { decimals=0 }
+    aggregate: `Weighted Median Salary` is weighted_median_salary
+  }
+
+  # label="Where is this job most common?"
+  #" The 15 metros where this job is most concentrated: 1.0 is the U.S. average and 2.0 is twice as common. Pick an occupation first; with none picked, this shows each metro's most concentrated job.
+  # bar_chart { x=metro y=top_location_quotient }
+  nest: most_concentrated is {
+    group_by: metro
+    # label="Top Location Quotient" number="0.0"
+    aggregate: top_location_quotient is max(location_quotient)
+    order_by: top_location_quotient desc
+    limit: 15
+  }
+}
