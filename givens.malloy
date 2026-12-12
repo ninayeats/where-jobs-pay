@@ -1,0 +1,22 @@
+##! experimental.access_modifiers
+##! experimental.givens
+import "oews.malloy"
+
+#" Lists the 824 occupations for the Occupation dropdown.
+query: occ_suggest is jobs -> { group_by: occupation }
+#" Lists the 22 job families.
+query: group_suggest is jobs -> { group_by: job_group }
+#" Lists the states.
+query: state_suggest is jobs -> { group_by: state }
+#" Lists the 393 metro areas.
+query: metro_suggest is jobs -> { group_by: metro }
+
+given:
+  # label="Occupation" control=select suggest { query=occ_suggest dimension=occupation }
+  OCC_PICK :: filter<string> is f''
+  # label="Job family" control=select suggest { query=group_suggest dimension=job_group }
+  GROUP_PICK :: filter<string> is f''
+  # label="State" control=multiselect suggest { query=state_suggest dimension=state }
+  STATE_PICK :: filter<string> is f''
+  # label="Metro area" control=select suggest { query=metro_suggest dimension=metro }
+  METRO_PICK :: filter<string> is f''

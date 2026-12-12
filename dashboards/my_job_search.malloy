@@ -1,0 +1,50 @@
+##! experimental.access_modifiers
+##! experimental.givens
+import "../oews.malloy"
+import "../givens.malloy"
+
+source: mine is jobs extend {
+  where: is_my_job, state ~ $STATE_PICK
+}
+
+#" My Job Search: pay and openings for the five jobs I'm applying for (BLS, May 2025).
+# dashboard
+query: my_job_search is mine -> {
+
+  #" Employment-weighted median salary for each of my five jobs.
+  # bar_chart
+  nest: pay_by_job is {
+    group_by: my_job
+    aggregate: weighted_median_salary
+    order_by: weighted_median_salary desc
+  }
+
+  #" Size of each job. Click the BLS title to explore it in every metro.
+  nest: job_summary is {
+    group_by: my_job
+    # drill { to="dashboards/occupation_explorer.malloy" }
+    group_by: occupation
+    aggregate: total_employment, metro_count, top_metro_pay
+    order_by: total_employment desc
+  }
+
+  #" The 20 best-paying metro and job pairs. Click a metro for its profile.
+  nest: best_paying_metros is {
+    where: median_pay is not null
+    # drill { to="dashboards/metro_profile.malloy" }
+    group_by: metro
+    group_by: my_job, pay_p10, median_pay, pay_p90, employment
+    order_by: median_pay desc
+    limit: 20
+  }
+
+  #" Metros with the most people working in my five jobs: where the openings are.
+  # bar_chart
+  nest: most_openings is {
+    # drill { to="dashboards/metro_profile.malloy" }
+    group_by: metro
+    aggregate: total_employment
+    order_by: total_employment desc
+    limit: 15
+  }
+}

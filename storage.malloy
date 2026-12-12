@@ -1,0 +1,4 @@
+#" BLS OEWS May 2025: all occupations in all U.S. metro areas, cleaned.
+source: oews_table is duckdb.table(
+  'https://raw.githubusercontent.com/ninayeats/where-jobs-pay/main/data/oews_metro_2025.parquet'
+)
