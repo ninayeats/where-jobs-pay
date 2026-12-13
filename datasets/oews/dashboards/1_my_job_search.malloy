@@ -41,7 +41,7 @@ query: my_job_search is mine -> {
   #" People employed, number of metros, and the best metro median for each job. Click a BLS title to explore it.
   nest: job_summary is {
     group_by: my_job
-    # drill { to=[occupation_explorer] given=OCC_PICK }
+    # drill { to=[2_occupation_explorer] given=OCC_PICK }
     group_by: occupation
     aggregate: total_employment, metro_count, top_metro_pay
     order_by: total_employment desc
@@ -51,7 +51,7 @@ query: my_job_search is mine -> {
   #" The 20 best-paying metro and job pairs, by median salary, counting only pairs with at least 50 people employed. Click a metro to see its profile.
   nest: best_paying_metros is {
     where: median_pay is not null, employment is not null and employment >= 50
-    # drill { to=[metro_profile] given=METRO_PICK }
+    # drill { to=[3_metro_profile] given=METRO_PICK }
     group_by: metro
     group_by: my_job, median_pay, pay_p90, employment
     order_by: median_pay desc
@@ -63,7 +63,7 @@ query: my_job_search is mine -> {
   #" The 15 metros with the most people employed in my five jobs. Click a metro to see its profile.
   # bar_chart { x=metro_short y=total_employment }
   nest: most_openings is {
-    # drill { to=[metro_profile] given=METRO_PICK }
+    # drill { to=[3_metro_profile] given=METRO_PICK }
     group_by: metro_short
     aggregate: total_employment
     order_by: total_employment desc

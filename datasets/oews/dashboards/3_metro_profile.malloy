@@ -41,7 +41,7 @@ query: metro_profile is in_metro -> {
   # label="Which jobs pay the most here?"
   #" The 20 best-paying occupations with at least 100 people employed. Click one to explore it across all metros.
   nest: best_paying is {
-    # drill { to=[occupation_explorer] given=OCC_PICK }
+    # drill { to=[2_occupation_explorer] given=OCC_PICK }
     group_by: occupation
     aggregate: weighted_median_salary, total_employment
     having: total_employment >= 100
@@ -52,7 +52,7 @@ query: metro_profile is in_metro -> {
   # label="Which jobs employ the most people here?"
   #" The 20 occupations with the most people employed. Click one to explore it across all metros.
   nest: largest is {
-    # drill { to=[occupation_explorer] given=OCC_PICK }
+    # drill { to=[2_occupation_explorer] given=OCC_PICK }
     group_by: occupation
     aggregate: total_employment, weighted_median_salary
     order_by: total_employment desc
