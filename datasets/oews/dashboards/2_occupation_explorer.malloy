@@ -74,11 +74,11 @@ query: occupation_explorer is picked -> {
   #" The overall numbers for the jobs, job family and states you picked (all jobs if nothing is picked).
   # big_value { size=lg }
   nest: at_a_glance is {
-    # label="Typical salary for this selection" description="Employment-weighted median salary across the selected jobs and metros." currency { decimals=0 }
+    # label="Typical salary for this selection" description="Weighted median pay." currency { decimals=0 }
     aggregate: typical_salary is weighted_median_salary
-    # label="People employed in this selection" description="Total people employed in the selected jobs." number="#,##0"
+    # label="People employed in this selection" description="Total workers in the selected jobs." number="#,##0"
     aggregate: people_employed is total_employment
-    # label="Metros with this selection" description="Metro areas where the selected jobs are reported." number="#,##0"
+    # label="Metros with this selection" description="Metros reporting the selected jobs." number="#,##0"
     aggregate: metros_with_jobs is metro_count
   }
 

@@ -18,11 +18,11 @@ query: metro_profile is in_metro -> {
   #" The overall numbers for the metro you picked (all metros if none is picked).
   # big_value { size=lg }
   nest: at_a_glance is {
-    # label="People employed in this metro" description="Everyone in a single-occupation job here." number="#,##0"
+    # label="People employed in this metro" description="All workers here." number="#,##0"
     aggregate: people_employed is total_employment
-    # label="Typical salary in this metro" description="Employment-weighted median salary across all jobs here." currency { decimals=0 }
+    # label="Typical salary in this metro" description="Median pay, weighted by jobs here." currency { decimals=0 }
     aggregate: typical_salary is weighted_median_salary
-    # label="Occupations reported here" description="Number of distinct occupations with data in this metro." number="#,##0"
+    # label="Occupations reported here" description="Occupations with data in this metro." number="#,##0"
     aggregate: occupations_here is occupation_count
   }
 
