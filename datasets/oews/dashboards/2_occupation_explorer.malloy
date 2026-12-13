@@ -66,13 +66,14 @@ source: picked is jobs extend {
 
 #" Compare pay, size and location for any occupation. Pick an occupation, job family or state to focus the page.
 #" Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts. Metro pay rankings leave out rows with fewer than 50 people employed.
-# artifact { title="Occupation Explorer" } dashboard
+# artifact { title="Occupation Explorer" } dashboard { columns=3 }
 query: occupation_explorer is picked -> {
 
   // ---------- Headline numbers ----------
   # label="Your selection at a glance"
   #" The overall numbers for the jobs, job family and states you picked (all jobs if nothing is picked).
   # big_value { size=lg }
+  # colspan=3
   nest: at_a_glance is {
     # label="Typical salary for this selection" description="Weighted median pay." currency { decimals=0 }
     aggregate: typical_salary is weighted_median_salary
@@ -85,6 +86,7 @@ query: occupation_explorer is picked -> {
   // ---------- Detail tables ----------
   # label="Which jobs pay the most?"
   #" The 25 best-paying occupations with at least 1,000 people employed. Click one to focus this page on it.
+  # colspan=3
   nest: top_occupations is {
     # drill { to=[self] given=OCC_PICK }
     group_by: occupation
@@ -96,6 +98,7 @@ query: occupation_explorer is picked -> {
 
   # label="What is the pay range in the best-paying metros?"
   #" Entry-level (10th percentile), median and senior (90th percentile) pay in the 50 best-paying metros, counting only metro rows with at least 50 people employed. Physicians and surgeons are the highest-paid jobs in the data; these are real BLS figures. Click a metro to see its profile.
+  # colspan=3
   nest: salary_range_by_metro is {
     where: median_pay is not null, employment is not null and employment >= 50
     # drill { to=[3_metro_profile] given=METRO_PICK }
@@ -107,7 +110,7 @@ query: occupation_explorer is picked -> {
 
   // ---------- Map and concentration ----------
   # label="Which states pay the most?"
-  #" Typical salary by state (US dollars), combining every metro in the state.
+  #" Typical salary by state, combining every metro in the state. Grey states have no data for this selection. Pay in US dollars.
   # shape_map
   nest: pay_by_state is {
     group_by: state_name
@@ -116,10 +119,22 @@ query: occupation_explorer is picked -> {
     aggregate: `Median Pay` is weighted_median_salary
   }
 
+  // The map has no hover tooltips, so list the exact values for the top states.
+  # label="Top 10 states by typical salary"
+  #" The exact typical salary for the 10 highest-paying states on the map.
+  nest: top_paying_states is {
+    group_by: state_name
+    aggregate: weighted_median_salary
+    order_by: weighted_median_salary desc
+    limit: 10
+  }
+
   # label="Where is this job most common?"
   #" The 15 metros where this job is most concentrated: 1.0 is the U.S. average and 2.0 is twice as common. Pick an occupation first; with none picked, this shows each metro's most concentrated job.
   # bar_chart { x=metro_short y=top_location_quotient }
   nest: most_concentrated is {
+    // Blank (unpublished) location quotients would draw as empty bars with nothing to hover.
+    where: location_quotient is not null
     group_by: metro_short
     # label="Top Location Quotient" number="0.0"
     aggregate: top_location_quotient is max(location_quotient)

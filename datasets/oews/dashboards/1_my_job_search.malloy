@@ -9,13 +9,14 @@ source: mine is jobs extend {
 
 #" How much my five target jobs pay, and where the most people do them. Use State to narrow it down.
 #" Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts. Metro pay rankings leave out rows with fewer than 50 people employed.
-# artifact { title="My Job Search" } dashboard
+# artifact { title="My Job Search" } dashboard { columns=2 }
 query: my_job_search is mine -> {
 
   // ---------- Headline numbers ----------
   # label="My five jobs at a glance"
   #" The overall numbers for the five jobs I'm applying for.
   # big_value { size=lg }
+  # colspan=2
   nest: at_a_glance is {
     # label="Typical salary, my five jobs" description="Weighted median pay." currency { decimals=0 }
     aggregate: typical_salary is weighted_median_salary
@@ -25,7 +26,7 @@ query: my_job_search is mine -> {
     aggregate: metros_with_jobs is metro_count
   }
 
-  // ---------- Main chart ----------
+  // ---------- Charts ----------
   # label="Which of my five jobs pays the most?"
   #" Typical salary for each job, highest first.
   # break
@@ -36,9 +37,21 @@ query: my_job_search is mine -> {
     order_by: weighted_median_salary desc
   }
 
+  # label="Where are the most people doing my jobs?"
+  #" The 15 metros with the most people employed in my five jobs. Click a metro to see its profile.
+  # bar_chart { x=metro_short y=total_employment }
+  nest: most_openings is {
+    # drill { to=[3_metro_profile] given=METRO_PICK }
+    group_by: metro_short
+    aggregate: total_employment
+    order_by: total_employment desc
+    limit: 15
+  }
+
   // ---------- Detail tables ----------
   # label="How many people work in each of my jobs?"
   #" People employed, number of metros, and the best metro median for each job. Click a BLS title to explore it.
+  # colspan=2
   nest: job_summary is {
     group_by: my_job
     # drill { to=[2_occupation_explorer] given=OCC_PICK }
@@ -49,6 +62,7 @@ query: my_job_search is mine -> {
 
   # label="Where do my jobs pay the most?"
   #" The 20 best-paying metro and job pairs, by median salary, counting only pairs with at least 50 people employed. Click a metro to see its profile.
+  # colspan=2
   nest: best_paying_metros is {
     where: median_pay is not null, employment is not null and employment >= 50
     # drill { to=[3_metro_profile] given=METRO_PICK }
@@ -56,17 +70,5 @@ query: my_job_search is mine -> {
     group_by: my_job, median_pay, pay_p90, employment
     order_by: median_pay desc
     limit: 20
-  }
-
-  // ---------- Where (map/concentration) ----------
-  # label="Where are the most people doing my jobs?"
-  #" The 15 metros with the most people employed in my five jobs. Click a metro to see its profile.
-  # bar_chart { x=metro_short y=total_employment }
-  nest: most_openings is {
-    # drill { to=[3_metro_profile] given=METRO_PICK }
-    group_by: metro_short
-    aggregate: total_employment
-    order_by: total_employment desc
-    limit: 15
   }
 }

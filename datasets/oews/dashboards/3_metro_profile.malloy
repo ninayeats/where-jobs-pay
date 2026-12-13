@@ -10,13 +10,14 @@ source: in_metro is jobs extend {
 
 #" What people do and earn in one metro area. Pick a metro to begin; until you do, the page shows all metros combined.
 #" Source: BLS OEWS, May 2025. Metro areas only. Blank = not published. 'Data Analyst' = Operations Research Analysts.
-# artifact { title="Metro Profile" } dashboard
+# artifact { title="Metro Profile" } dashboard { columns=2 }
 query: metro_profile is in_metro -> {
 
   // ---------- Headline numbers ----------
   # label="This metro at a glance"
   #" The overall numbers for the metro you picked (all metros if none is picked).
   # big_value { size=lg }
+  # colspan=2
   nest: at_a_glance is {
     # label="People employed in this metro" description="All workers here." number="#,##0"
     aggregate: people_employed is total_employment
@@ -29,7 +30,7 @@ query: metro_profile is in_metro -> {
   // ---------- Main chart ----------
   # label="What kinds of work do people do here?"
   #" People employed in each job family, largest first.
-  # break
+  # colspan=2
   # bar_chart { x=job_group y=total_employment }
   nest: jobs_by_family is {
     group_by: job_group
