@@ -16,7 +16,7 @@ query: metro_profile is in_metro -> {
   // ---------- Headline numbers ----------
   # label="This metro at a glance"
   #" The overall numbers for the metro you picked (all metros if none is picked).
-  # big_value
+  # big_value { size=lg }
   nest: at_a_glance is {
     # label="People employed in this metro" description="Everyone in a single-occupation job here." number="#,##0"
     aggregate: people_employed is total_employment

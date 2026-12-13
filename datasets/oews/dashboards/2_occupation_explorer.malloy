@@ -72,7 +72,7 @@ query: occupation_explorer is picked -> {
   // ---------- Headline numbers ----------
   # label="Your selection at a glance"
   #" The overall numbers for the jobs, job family and states you picked (all jobs if nothing is picked).
-  # big_value
+  # big_value { size=lg }
   nest: at_a_glance is {
     # label="Typical salary for this selection" description="Employment-weighted median salary across the selected jobs and metros." currency { decimals=0 }
     aggregate: typical_salary is weighted_median_salary

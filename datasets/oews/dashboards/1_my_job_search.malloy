@@ -15,7 +15,7 @@ query: my_job_search is mine -> {
   // ---------- Headline numbers ----------
   # label="My five jobs at a glance"
   #" The overall numbers for the five jobs I'm applying for.
-  # big_value
+  # big_value { size=lg }
   nest: at_a_glance is {
     # label="Typical salary, my five jobs" description="Employment-weighted median salary across all five jobs." currency { decimals=0 }
     aggregate: typical_salary is weighted_median_salary
