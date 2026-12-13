@@ -28,7 +28,8 @@ query: my_job_search is mine -> {
   // ---------- Main chart ----------
   # label="Which of my five jobs pays the most?"
   #" Typical salary for each job, highest first.
-  # bar_chart
+  # break
+  # bar_chart { size=lg }
   nest: pay_by_job is {
     group_by: my_job
     aggregate: weighted_median_salary
@@ -60,10 +61,10 @@ query: my_job_search is mine -> {
   // ---------- Where (map/concentration) ----------
   # label="Where are the most people doing my jobs?"
   #" The 15 metros with the most people employed in my five jobs. Click a metro to see its profile.
-  # bar_chart
+  # bar_chart { x=metro_short y=total_employment }
   nest: most_openings is {
     # drill { to=[metro_profile] given=METRO_PICK }
-    group_by: metro
+    group_by: metro_short
     aggregate: total_employment
     order_by: total_employment desc
     limit: 15

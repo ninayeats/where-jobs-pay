@@ -118,9 +118,9 @@ query: occupation_explorer is picked -> {
 
   # label="Where is this job most common?"
   #" The 15 metros where this job is most concentrated: 1.0 is the U.S. average and 2.0 is twice as common. Pick an occupation first; with none picked, this shows each metro's most concentrated job.
-  # bar_chart { x=metro y=top_location_quotient }
+  # bar_chart { x=metro_short y=top_location_quotient }
   nest: most_concentrated is {
-    group_by: metro
+    group_by: metro_short
     # label="Top Location Quotient" number="0.0"
     aggregate: top_location_quotient is max(location_quotient)
     order_by: top_location_quotient desc

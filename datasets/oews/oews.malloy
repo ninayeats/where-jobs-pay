@@ -13,6 +13,11 @@ source: oews_all is oews_table include {
   # label="Metro Area"
   #" Metro area name, e.g. "Seattle-Tacoma-Bellevue, WA".
   public dimension: metro is AREA_TITLE
+  # label="Metro"
+  #" Short metro name for chart labels: first city and first state, e.g. "New York, NY". Unique per metro.
+  public dimension: metro_short is
+    pick 'Winston-Salem, NC' when AREA_TITLE = 'Winston-Salem, NC'  // a hyphenated city, not two cities
+    else concat(regexp_extract(AREA_TITLE, r'^[^-,]+'), regexp_extract(AREA_TITLE, r', [A-Z][A-Z]'))
   # label="Metro Code"
   #" Metro area code (CBSA). A label, not a number.
   public dimension: metro_code is AREA

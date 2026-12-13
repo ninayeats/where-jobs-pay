@@ -4,7 +4,8 @@ import "../oews.malloy"
 import "../givens.malloy"
 
 source: in_metro is jobs extend {
-  where: metro ~ $METRO_PICK
+  // Charts drill here with the short name ("New York, NY"); the dropdown passes the full name.
+  where: metro ~ $METRO_PICK or metro_short ~ $METRO_PICK
 }
 
 #" What people do and earn in one metro area. Pick a metro to begin; until you do, the page shows all metros combined.
@@ -28,6 +29,7 @@ query: metro_profile is in_metro -> {
   // ---------- Main chart ----------
   # label="What kinds of work do people do here?"
   #" People employed in each job family, largest first.
+  # break
   # bar_chart { x=job_group y=total_employment }
   nest: jobs_by_family is {
     group_by: job_group
