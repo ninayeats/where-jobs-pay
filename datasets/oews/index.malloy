@@ -1,3 +1,4 @@
 ##! experimental.access_modifiers
 ##" BLS OEWS May 2025: wages and employment for every occupation in every U.S. metro area, with my five job-search jobs flagged.
+## dataset { title="Where Do Jobs Pay?" }
 import { jobs, job_families, metros } from "oews.malloy"
